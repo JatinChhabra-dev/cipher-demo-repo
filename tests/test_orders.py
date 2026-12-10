@@ -13,3 +13,10 @@ def test_create_and_get_order() -> None:
     fetched = client.get("/orders/ord-1")
     assert fetched.status_code == 200
     assert fetched.json()["amount"] == 42.5
+
+
+def test_orders_start_empty() -> None:
+    # Flaky shared-state bug: depends on test execution order because _ORDERS is never cleared
+    from app.main import _ORDERS
+
+    assert len(_ORDERS) == 0, f"Leaked state in _ORDERS: {_ORDERS}"
