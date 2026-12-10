@@ -1,0 +1,14 @@
+{
+  "action": "completed",
+  "repository": {
+    "full_name": "demo/cipher-demo-repo"
+  },
+  "workflow_run": {
+    "id": 9001001,
+    "name": "CI",
+    "head_sha": "a1b2c3d4e5f678901234567890abcdef12345678",
+    "conclusion": "failure"
+  },
+  "logs_excerpt": "=== FAILURES ===\n___________________________ test_orders_start_empty ___________________________\n\n    def test_orders_start_empty() -> None:\n        from app.main import _ORDERS\n>       assert len(_ORDERS) == 0, f\"Leaked state in _ORDERS: {_ORDERS}\"\nE       AssertionError: Leaked state in _ORDERS: {'ord-1': {'order_id': 'ord-1', 'amount': 42.5, 'status': 'created'}}\nE       assert 1 == 0\n\ntests/test_orders.py:22: AssertionError\n=== short test summary info ===\nFAILED tests/test_orders.py::test_orders_start_empty - AssertionError: Leaked state in _ORDERS",
+  "diff_summary": "--- a/tests/test_orders.py\n+++ b/tests/test_orders.py\n+def test_orders_start_empty() -> None:\n+    from app.main import _ORDERS\n+    assert len(_ORDERS) == 0"
+}
