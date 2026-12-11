@@ -1,13 +1,8 @@
-import pytest
 from fastapi.testclient import TestClient
 
-from app.main import _ORDERS, app
+from app.main import app
 
 client = TestClient(app)
-
-@pytest.fixture(autouse=True)
-def clear_orders() -> None:
-    _ORDERS.clear()
 
 
 def test_create_and_get_order() -> None:
@@ -20,8 +15,8 @@ def test_create_and_get_order() -> None:
     assert fetched.json()["amount"] == 42.5
 
 
-def test_orders_clean_state_repeat() -> None:
-    # Repeat shared-state bug to demonstrate Immune Memory instant hit
+def test_orders_start_empty() -> None:
+    # Flaky shared-state bug: depends on test execution order because _ORDERS is never cleared
     from app.main import _ORDERS
 
     assert len(_ORDERS) == 0, f"Leaked state in _ORDERS: {_ORDERS}"
