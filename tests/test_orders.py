@@ -1,8 +1,13 @@
+import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app
+from app.main import _ORDERS, app
 
 client = TestClient(app)
+
+@pytest.fixture(autouse=True)
+def clear_orders() -> None:
+    _ORDERS.clear()
 
 
 def test_create_and_get_order() -> None:
@@ -15,8 +20,3 @@ def test_create_and_get_order() -> None:
     assert fetched.json()["amount"] == 42.5
 
 
-def test_orders_start_empty() -> None:
-    # Flaky shared-state bug: depends on test execution order because _ORDERS is never cleared
-    from app.main import _ORDERS
-
-    assert len(_ORDERS) == 0, f"Leaked state in _ORDERS: {_ORDERS}"
